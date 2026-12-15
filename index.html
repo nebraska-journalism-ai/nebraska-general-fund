@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebraska General Fund receipts | Nebraska Journalism AI Workshop</title>
+  <meta name="claude:search" content="A data app tracking Nebraska's monthly General Fund tax receipts against the state's forecast, from July 2016 on, using the Department of Revenue's monthly news releases. The main page has a line chart of actual receipts and the forecast, with a crosshair tooltip, time range buttons, marks where the forecast was revised, a summary of the latest month and the fiscal year so far, a table of every month and CSV downloads. Minimal black-and-white styling with one muted blue.">
+  <meta name="description" content="Nebraska's monthly General Fund tax receipts compared with the state's forecast, since July 2016.">
+  <link rel="icon" href="https://nebraska-journalism-ai.github.io/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://nebraska-journalism-ai.github.io/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://nebraska-journalism-ai.github.io/icon-192.png">
+  <link rel="apple-touch-icon" href="https://nebraska-journalism-ai.github.io/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the data</a>
+  <header class="site">
+    <div class="wrap"><a class="wordmark" href="https://nebraska-journalism-ai.github.io/"><img src="https://nebraska-journalism-ai.github.io/icon-128.png" alt="" width="28" height="28">Nebraska Journalism AI Workshop</a></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Is Nebraska collecting the taxes it expected?</h1>
+    <p class="lede">Every month the state reports how much tax money came into its General Fund and compares it with the forecast. This tracks every month since July 2016.</p>
+
+    <section aria-labelledby="latest-h">
+      <h2 id="latest-h" class="visually-hidden">The latest month</h2>
+      <div class="stats" id="stats"></div>
+      <p class="chart-note" id="stats-note"></p>
+    </section>
+
+    <section aria-labelledby="chart-h">
+      <h2 id="chart-h">Actual receipts and the forecast, by month</h2>
+      <div class="range" role="group" aria-label="Time range">
+        <span>Show</span>
+        <button type="button" data-range="36" aria-pressed="true">Last 3 years</button>
+        <button type="button" data-range="60" aria-pressed="false">Last 5 years</button>
+        <button type="button" data-range="all" aria-pressed="false">Since 2016</button>
+      </div>
+      <ul class="legend">
+        <li><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" style="stroke:var(--actual);stroke-width:2;stroke-linecap:round"/></svg>Actual receipts</li>
+        <li><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" style="stroke:var(--forecast);stroke-width:2;stroke-dasharray:5 4"/></svg>Forecast for that month</li>
+        <li><svg width="14" height="14" aria-hidden="true"><path d="M7 2 L12 11 L2 11 Z" class="revision" style="fill:var(--bg);stroke:var(--muted);stroke-width:1.5"/></svg>State revised its forecast</li>
+      </ul>
+      <div class="chart" id="chart"></div>
+      <p class="chart-note">Receipts rise and fall through the year, with big months when quarterly and annual taxes are due. A gap in the forecast line is a month with no forecast available. Use the arrow keys on the chart to move month by month.</p>
+    </section>
+
+    <section aria-labelledby="table-h">
+      <h2 id="table-h">Every month</h2>
+      <details class="months">
+        <summary>Show the table</summary>
+        <div class="table-wrap" id="table"></div>
+      </details>
+    </section>
+
+    <section class="downloads" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <ul>
+        <li><button type="button" id="dl-view">The months on the chart (CSV)</button></li>
+        <li><a href="data/monthly_chart.csv" download>Every month since July 2016, with sources (CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the data</h2>
+      <p id="asof"></p>
+      <ul>
+        <li><strong>General Fund receipts</strong> are the state's sales, income and other tax collections, after refunds, for its main operating fund.</li>
+        <li><strong>The forecast</strong> is the monthly figure the state compared that month against when it first reported it. The Nebraska Economic Forecasting Advisory Board sets the yearly forecast and revises it, usually in October and February.</li>
+        <li><strong>After a revision,</strong> the state resets the months already reported that fiscal year so the forecast equals the actual. Its releases then show those months as hitting the forecast exactly. This app instead uses the forecast printed for the month just before the revision, where one exists, so the miss still shows. The state's figure is not wrong; it answers a different question.</li>
+        <li><strong>Missing forecasts</strong> are months first reported just after a revision, before October 2024, when the releases did not yet print future months, or months whose own release is missing from the state's archive. The chart leaves a gap there rather than guess.</li>
+        <li>The state publishes each month as a PDF news release, usually around the middle of the following month. The Workshop parses them; parsing errors are possible. Check a surprising number against the <a href="https://revenue.nebraska.gov/about/news-releases/general-fund-receipts-news-releases">state's releases</a> before you publish it.</li>
+      </ul>
+      <p>Source: Nebraska Department of Revenue, General Fund Receipts news releases. Data and code: <a href="https://github.com/nebraska-journalism-ai/nebraska-general-fund-receipts">nebraska-general-fund-receipts</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Nebraska Journalism AI Workshop</p>
+      <p>Open data and tools for Nebraska newsrooms.</p>
+      <p>In partnership with the College of Journalism and Mass Communications, University of Nebraska&ndash;Lincoln.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

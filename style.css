@@ -1,0 +1,125 @@
+/* Nebraska Journalism AI Workshop: a quiet, minimal style for data apps.
+   One typeface, black on white, hairline rules, one muted accent for bars and links. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121212);
+  --ink: light-dark(#141414, #ececec);
+  --muted: light-dark(#5f5f5f, #a3a3a3);
+  --rule: light-dark(#e4e4e4, #2c2c2c);
+  --soft: light-dark(#f6f6f4, #1b1b1b);
+  --accent: light-dark(#2f5d7c, #8db8d6);
+  --up: light-dark(#2f6b3a, #8fcf9a);
+  --down: light-dark(#9a3b2f, #e59a8e);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  font: 16px/1.55 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: clip;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 10; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+header.site { border-bottom: 1px solid var(--rule); }
+.wordmark { display: inline-block; padding: 18px 0; font-weight: 700; font-size: 15px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+
+h1 { font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02em; margin: 48px 0 12px; max-width: 18em; }
+h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 48px 0 12px; }
+h3 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 40px 0 12px; }
+h4 { font-size: 15px; margin: 0 0 6px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 38em; margin: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 0 24px; margin: 32px 0 0; border-top: 1px solid var(--ink); }
+.stat { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.stat .num { font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.controls h2 { flex-basis: 100%; margin-bottom: 0; }
+.controls .row { display: flex; flex-direction: column; gap: 4px; flex: 1 1 240px; max-width: 380px; }
+label { font-size: 13px; font-weight: 600; }
+input, select, button { font: inherit; font-size: 16px; }
+input[type=search], select { height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+input[type=search]:focus, select:focus { border-color: var(--accent); }
+button { height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+button:hover { background: var(--soft); }
+button.link { height: auto; border: 0; padding: 0; background: none; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; font-weight: 600; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-size: 14px; color: var(--muted); padding-bottom: 8px; }
+th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+tbody th { font-weight: 400; }
+th button { height: auto; border: 0; padding: 0; background: none; font-size: 13px; font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.bar { display: inline-block; height: 6px; background: var(--accent); vertical-align: middle; margin-left: 8px; border-radius: 1px; opacity: .8; }
+
+.changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+.changes ul { padding-left: 18px; margin: 4px 0; }
+.note { color: var(--muted); font-size: 14px; }
+.downloads ul, .about ul { padding-left: 18px; }
+.downloads li { margin: 8px 0; }
+.about { max-width: 46em; color: var(--muted); font-size: 15px; }
+.about strong { color: var(--ink); }
+
+footer.site { margin-top: 64px; border-top: 1px solid var(--rule); padding: 20px 0 32px; font-size: 13px; color: var(--muted); }
+footer.site p { margin: 4px 0; }
+footer.site .name { color: var(--ink); font-weight: 600; }
+
+/* Assisted living additions */
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 3px; margin: 0 4px 2px 0; white-space: nowrap; }
+.muted { color: var(--muted); }
+
+/* Other locations under a hospital */
+th details { font-weight: 400; margin-top: 4px; }
+th details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+th details ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.wordmark img { width: 28px; height: 28px; flex: none; }
+
+/* General Fund line chart */
+:root {
+  --actual: light-dark(#2f5d7c, #8db8d6);
+  --forecast: light-dark(#8c8c8c, #777777);
+}
+.range { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 16px; }
+.range span { font-size: 13px; font-weight: 600; margin-right: 4px; }
+.range button { height: 36px; padding: 0 12px; font-size: 14px; border-color: var(--rule); }
+.range button[aria-pressed=true] { border-color: var(--ink); font-weight: 600; background: var(--soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--muted); margin: 0 0 8px; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend svg { flex: none; }
+.chart { position: relative; }
+.chart svg.plot { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart svg.plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.chart .grid line { stroke: var(--rule); stroke-width: 1; }
+.chart .grid line.zero { stroke: var(--muted); }
+.chart .axis text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .line-actual { fill: none; stroke: var(--actual); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line-forecast { fill: none; stroke: var(--forecast); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.chart .revision { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.chart .endlabel { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.chart .dot-actual { fill: var(--actual); stroke: var(--bg); stroke-width: 2; }
+.chart .dot-forecast { fill: var(--bg); stroke: var(--forecast); stroke-width: 2; }
+.tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.45; box-shadow: 0 2px 10px rgba(0,0,0,.12); min-width: 190px; max-width: 250px; z-index: 5; }
+.tip .when { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.tip .row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.tip .row span:first-child { color: var(--muted); }
+.tip .fine { color: var(--muted); margin-top: 6px; font-size: 12px; }
+.chart-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+details.months summary { cursor: pointer; font-weight: 600; margin: 8px 0; }

@@ -1,0 +1,38 @@
+name: Refresh data
+
+# Copies data/monthly_chart.csv from nebraska-general-fund-receipts. The data repo
+# looks for the state's new release each day from the 13th to the 25th, so this runs
+# an hour after it on the same days. It commits only when the file changed.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 15 13-26 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check the chart file
+        run: |
+          set -euo pipefail
+          url="https://raw.githubusercontent.com/nebraska-journalism-ai/nebraska-general-fund-receipts/main/data/monthly_chart.csv"
+          curl -fsSL "$url" -o /tmp/monthly_chart.csv
+          head -1 /tmp/monthly_chart.csv | grep -q '^month,fiscal_year,data_year,' || { echo "Unexpected header"; exit 1; }
+          rows=$(($(wc -l < /tmp/monthly_chart.csv) - 1))
+          old=$(($(wc -l < data/monthly_chart.csv) - 1))
+          echo "Rows: $rows (was $old)"
+          [ "$rows" -ge 100 ] || { echo "Too few rows"; exit 1; }
+          [ "$rows" -ge "$old" ] || { echo "Fewer rows than before; not replacing"; exit 1; }
+          cp /tmp/monthly_chart.csv data/monthly_chart.csv
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh General Fund receipts ($(tail -1 data/monthly_chart.csv | cut -d, -f1))"
+          git push
