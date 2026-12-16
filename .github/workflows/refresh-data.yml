@@ -2,11 +2,12 @@ name: Refresh data
 
 # Copies data/monthly_chart.csv from nebraska-general-fund-receipts. The data repo
 # looks for the state's new release each day from the 13th to the 25th, so this runs
-# an hour after it on the same days. It commits only when the file changed.
+# an hour after it on the same days, off the hour because GitHub often delays
+# jobs set on the hour. It commits only when the file changed.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 15 13-26 * *"
+    - cron: "17 15 13-26 * *"
 
 permissions:
   contents: write
